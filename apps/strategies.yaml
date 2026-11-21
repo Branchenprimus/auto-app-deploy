@@ -1,0 +1,38 @@
+name: strategies
+image:
+  repository: ghcr.io/branchenprimus/strategies
+  pullSecrets:
+    - name: ghcr-pull
+  tag: v0.1.0
+  pullPolicy: IfNotPresent
+container:
+  port: 3000
+route:
+  host: strategies.darwin-labs.org
+  path: /
+homepage:
+  name: Strategies
+  description: Pre-registered strategy research, backtests and paper trading
+access:
+  enabled: true
+resources:
+  requests:
+    cpu: 25m
+    memory: 96Mi
+  limits:
+    cpu: 500m
+    memory: 384Mi
+env:
+  - name: STRATEGIES_DB_PATH
+    value: /data/strategies.sqlite
+  - name: INGEST_TOKEN
+    valueFrom:
+      secretKeyRef:
+        name: strategies-secret
+        key: INGEST_TOKEN
+persistence:
+  enabled: true
+  mountPath: /data
+  size: 1Gi
+  storageClassName: local-path
+namespace: apps
