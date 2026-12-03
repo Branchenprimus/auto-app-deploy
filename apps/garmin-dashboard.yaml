@@ -3,7 +3,7 @@ image:
   repository: ghcr.io/branchenprimus/garmin-dashboard
   pullSecrets:
     - name: ghcr-pull
-  tag: v35.0.0
+  tag: v36.0.0
   pullPolicy: IfNotPresent
 container:
   port: 8000
