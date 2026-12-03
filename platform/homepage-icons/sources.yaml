@@ -4,6 +4,7 @@ apps:
   claude-business-automation: claude-business-automation.png
   codex-dashboard-api: codex-dashboard-api.png
   flashcards: flashcards.png
+  garmin-dashboard: garmin-dashboard.png
   flatswipe: flatswipe.png
   gh-issue-pipeline: gh-issue-pipeline.png
   glances: glances.png
@@ -79,6 +80,10 @@ sources:
     origin: live app icon
     sha256: fea8dcedf95821255e705910a3947cbd1cc779dbe8eeaa9d2859a30ed41e7d67
     source: http://flatswipe.darwin-labs.org/static/favicon.svg
+  garmin-dashboard.png:
+    origin: app browser-tab icon (favicon.svg from repo at deployed tag v11.0.0, rasterized)
+    sha256: d17c50937f27631f69eb9d639c355c7f6c88eebd1f23d6c94e2b01437cb35ffb
+    source: repo:branchenprimus/garmin-dashboard@v11.0.0/app/static/favicon.svg
   gh-issue-pipeline.png:
     origin: meaningful existing fallback
     sha256: d4d10191ce888b7349c256d6168eed7a17d4825b1f449cd8cf366c52da25677a
