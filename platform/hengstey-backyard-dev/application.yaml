@@ -7,7 +7,7 @@ spec:
   project: default
   sources:
     - repoURL: git@github.com:Branchenprimus/hengstey-backyard-platform.git
-      targetRevision: 006aef67d7335d1d7b9537e386cd2ad4505f4665
+      targetRevision: dfc8c726821c26f861a36b8e3ef9efa4d869f141
       path: deploy/helm/hengstey-backyard
       helm:
         releaseName: hengstey-backyard
