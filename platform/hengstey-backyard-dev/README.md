@@ -38,7 +38,9 @@ resources; do not apply rendered workload manifests manually.
 
 One app replica, PostgreSQL and MinIO each have a 384 MiB memory limit. Each
 stateful service starts with a 4 GiB local-path PVC on the Pi SD card. Backups
-are disabled until configured. Email is recorded in the database but not sent.
+run nightly at 03:17 (restic, encrypted, to the external S3 bucket in Secret
+`hengstey-backyard-backup`); a restore check runs Sundays at 04:47. Provisioning,
+manual runs and disaster restore: HBP `deployment-instructions.md#backups`. Email is recorded in the database but not sent.
 The dev database and photo bucket are independent from production. PVCs and
 runtime Secrets must be preserved during application maintenance.
 
