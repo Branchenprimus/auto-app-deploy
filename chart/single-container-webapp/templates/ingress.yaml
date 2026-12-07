@@ -5,8 +5,13 @@ metadata:
   namespace: {{ .Values.namespace }}
   labels:
     {{- include "single-container-webapp.labels" . | nindent 4 }}
-  {{- if .Values.homepage.enabled }}
+  {{- if or .Values.homepage.enabled .Values.rateLimit.enabled }}
   annotations:
+  {{- end }}
+  {{- if .Values.rateLimit.enabled }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ printf "%s-%s-ratelimit@kubernetescrd" .Values.namespace (include "single-container-webapp.name" .) | quote }}
+  {{- end }}
+  {{- if .Values.homepage.enabled }}
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: {{ default "Apps" .Values.homepage.group | quote }}
     gethomepage.dev/name: {{ default (.Values.name | replace "-" " " | title) .Values.homepage.name | quote }}

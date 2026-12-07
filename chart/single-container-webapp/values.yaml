@@ -42,6 +42,14 @@ resources:
 
 env: []
 
+# Traefik rate limit per visitor (CF-Connecting-IP), for apps without Cloudflare Access.
+# average requests per period, burst on top; above that Traefik answers 429.
+rateLimit:
+  enabled: false
+  average: 120
+  period: 1m
+  burst: 60
+
 extraSecretMounts: []
 
 persistence:
