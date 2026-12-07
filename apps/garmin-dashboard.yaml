@@ -12,10 +12,11 @@ route:
   path: /
 homepage:
   name: Laufanalyse
-  description: Private Auswertung der Garmin-Trainingsdaten
-# Health data: keep behind Cloudflare Access.
+  description: Auswertung der Garmin-Trainingsdaten (nur mit Einladung)
+# Public: no Cloudflare Access. The app itself only lets in people with a personal
+# invite link (see env/extraSecretMounts below), plus a Traefik rate limit per visitor.
 access:
-  enabled: true
+  enabled: false
 resources:
   requests:
     cpu: 25m
