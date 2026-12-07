@@ -1,0 +1,20 @@
+{{- if .Values.rateLimit.enabled }}
+{{- /*
+Traefik rate limit per visitor. Public traffic arrives through the Cloudflare tunnel, so
+Traefik only sees the node's address; the visitor's address is in CF-Connecting-IP.
+*/}}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "single-container-webapp.name" . }}-ratelimit
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "single-container-webapp.labels" . | nindent 4 }}
+spec:
+  rateLimit:
+    average: {{ .Values.rateLimit.average }}
+    period: {{ .Values.rateLimit.period | quote }}
+    burst: {{ .Values.rateLimit.burst }}
+    sourceCriterion:
+      requestHeaderName: CF-Connecting-IP
+{{- end }}

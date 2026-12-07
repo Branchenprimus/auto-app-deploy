@@ -24,5 +24,18 @@ resources:
     cpu: 500m
     memory: 256Mi
 namespace: apps
-# No env, secrets or volumes: the server is a stateless proxy to Garmin.
-# The Garmin key, runs and settings live only in each user's browser.
+# The server is a stateless proxy to Garmin: the Garmin key, runs and settings live only in
+# each user's browser. Access: personal invite links (garmin-dashboard tools/invite.py keeps
+# name:sha256 lines in the Secret garmin-dashboard-invites; the app re-reads it on change).
+env:
+  - name: INVITES_FILE
+    value: /run/invites/invites
+extraSecretMounts:
+  - name: invites
+    secretName: garmin-dashboard-invites
+    mountPath: /run/invites
+rateLimit:
+  enabled: true
+  average: 120
+  period: 1m
+  burst: 60
