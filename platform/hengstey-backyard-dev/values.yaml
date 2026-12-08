@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/branchenprimus/hengstey-backyard-platform
-  tag: "9336eed4463f3e88056b285f718e42988aad22c7"
+  tag: "719249cd8d4aca26b7ad6492c5836aca3173113c"
 imagePullSecrets:
   - name: ghcr-pull
 replicaCount: 1
@@ -12,6 +12,13 @@ app:
   waitlistOfferHours: 72
   senderEmail: noreply@darwin-labs.org
   senderName: Hengstey Backyard Ultra
+# Stripe Checkout (test mode). Needs STRIPE_SECRET_KEY (sk_test_) in Secret
+# hengstey-backyard-secrets; STRIPE_WEBHOOK_SECRET once the webhook exists.
+payments:
+  enabled: true
+  entryFeeCents: 1500
+  reservationHours: 24
+  refundDeadline: "2027-08-28T09:00:00+02:00"
 ingress:
   className: traefik
   host: hengstey-backyard-dev.darwin-labs.org
