@@ -3,7 +3,7 @@ image:
   repository: ghcr.io/branchenprimus/garmin-dashboard
   pullSecrets:
     - name: ghcr-pull
-  tag: v52.0.0
+  tag: v53.0.0
   pullPolicy: IfNotPresent
 container:
   port: 8000
@@ -26,7 +26,6 @@ resources:
   limits:
     cpu: 500m
     memory: 256Mi
-namespace: apps
 # The server is a stateless proxy to Garmin: the Garmin key, runs and settings live only in
 # each user's browser. Access: personal invite links (garmin-dashboard tools/invite.py keeps
 # name:sha256 lines in the Secret garmin-dashboard-invites; the app re-reads it on change).
@@ -42,3 +41,4 @@ rateLimit:
   average: 120
   period: 1m
   burst: 60
+namespace: apps
