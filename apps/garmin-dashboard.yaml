@@ -13,6 +13,8 @@ route:
 homepage:
   name: Laufanalyse
   description: Auswertung der Garmin-Trainingsdaten (nur mit Einladung)
+  # Jan's personal invite link, substituted by Homepage from the Secret apps/homepage-links.
+  href: "{{HOMEPAGE_VAR_GARMIN_INVITE_URL}}"
 # Public: no Cloudflare Access. The app itself only lets in people with a personal
 # invite link (see env/extraSecretMounts below), plus a Traefik rate limit per visitor.
 access:

@@ -439,6 +439,14 @@ spec:
             - name: HOMEPAGE_ALLOWED_HOSTS
               # homepage.apps.svc.cluster.local: in-cluster status check of the Homepage tile
               value: "$(MY_POD_IP):3000,homepage.darwin-labs.org,homepage.apps.svc.cluster.local"
+            # Personal links that must not live in this public repo (e.g. the Garmin invite link).
+            # Secret apps/homepage-links is created by hand; used as {{HOMEPAGE_VAR_...}} in hrefs.
+            - name: HOMEPAGE_VAR_GARMIN_INVITE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: homepage-links
+                  key: GARMIN_INVITE_URL
+                  optional: true
           ports:
             - name: http
               containerPort: 3000
