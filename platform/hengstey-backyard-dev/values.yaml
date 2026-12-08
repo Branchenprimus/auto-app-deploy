@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/branchenprimus/hengstey-backyard-platform
-  tag: "dfc8c726821c26f861a36b8e3ef9efa4d869f141"
+  tag: "9336eed4463f3e88056b285f718e42988aad22c7"
 imagePullSecrets:
   - name: ghcr-pull
 replicaCount: 1
