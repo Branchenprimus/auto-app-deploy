@@ -34,5 +34,16 @@ minio:
     requests: {cpu: 50m, memory: 128Mi}
     limits: {cpu: 500m, memory: 384Mi}
 jobs:
+  # Encrypted restic snapshots (DB dump + photo bucket) to external S3.
+  # Requires Secret hengstey-backyard-backup in hengstey-dev and a chart/image
+  # pin that contains scripts/backup.py. Target provider: Cloudflare R2 (assumed).
   backup:
-    enabled: false
+    enabled: true
+    schedule: "17 3 * * *"
+    host: hengstey-backyard-dev
+    targetRegion: auto
+    keep: {daily: 7, weekly: 4, monthly: 3}
+    workdirSizeLimit: 10Gi
+  restoreCheck:
+    enabled: true
+    schedule: "47 4 * * 0"
