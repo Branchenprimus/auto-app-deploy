@@ -1,0 +1,35 @@
+name: ibm-costbasis
+image:
+  repository: ghcr.io/branchenprimus/ibm-costbasis
+  pullSecrets:
+    - name: ghcr-pull
+  tag: v1.0.0
+  pullPolicy: IfNotPresent
+container:
+  port: 8000
+route:
+  host: einstand.darwin-labs.org
+  path: /
+homepage:
+  name: Einstandskurse
+  description: IBM-Aktien Computershare → CapTrader, Kostenbasis-CSV
+  icon: https://einstand.darwin-labs.org/static/favicon.svg
+# Private financial data: Cloudflare Access only.
+access:
+  enabled: true
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+env:
+  - name: COSTBASIS_DB_PATH
+    value: /data/costbasis.sqlite
+persistence:
+  enabled: true
+  mountPath: /data
+  size: 1Gi
+  storageClassName: local-path
+namespace: apps
