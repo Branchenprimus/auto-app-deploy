@@ -9,6 +9,7 @@ apps:
   gh-issue-pipeline: gh-issue-pipeline.png
   glances: glances.png
   homarr: homarr.png
+  ibm-costbasis: ibm-costbasis.png
   nextcloud: nextcloud.png
   simple-notes: simple-notes.png
   training-planner: training-planner.png
