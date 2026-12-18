@@ -1,0 +1,44 @@
+name: depot
+image:
+  repository: ghcr.io/branchenprimus/depot-dashboard
+  pullSecrets:
+    - name: ghcr-pull
+  tag: v0.1.0
+  pullPolicy: IfNotPresent
+container:
+  port: 8000
+route:
+  host: depot.darwin-labs.org
+  path: /
+homepage:
+  name: Depot
+  description: Scalable-Depot aufgeschlüsselt, Ziele und Was-wäre-wenn
+  icon: https://depot.darwin-labs.org/static/favicon.svg
+# Private financial data: Cloudflare Access only.
+access:
+  enabled: true
+resources:
+  requests:
+    cpu: 25m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+env:
+  - name: DEPOT_DB_PATH
+    value: /data/depot.sqlite
+  - name: YF_CACHE_DIR
+    value: /data/yf-cache
+  - name: HOME
+    value: /data
+  - name: INGEST_TOKEN
+    valueFrom:
+      secretKeyRef:
+        name: depot-secret
+        key: INGEST_TOKEN
+persistence:
+  enabled: true
+  mountPath: /data
+  size: 1Gi
+  storageClassName: local-path
+namespace: apps
