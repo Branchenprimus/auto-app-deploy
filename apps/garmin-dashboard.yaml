@@ -3,7 +3,7 @@ image:
   repository: ghcr.io/branchenprimus/garmin-dashboard
   pullSecrets:
     - name: ghcr-pull
-  tag: v60.0.0
+  tag: v61.0.0
   pullPolicy: IfNotPresent
 container:
   port: 8000
@@ -32,6 +32,9 @@ resources:
 env:
   - name: INVITES_FILE
     value: /run/invites/invites
+  # Körper tab: the only health receiver browsers may read body data from (CSP connect-src).
+  - name: BODY_SOURCE_ORIGINS
+    value: https://health.darwin-labs.org
 extraSecretMounts:
   - name: invites
     secretName: garmin-dashboard-invites
