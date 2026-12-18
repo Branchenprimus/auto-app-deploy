@@ -22,6 +22,21 @@ locals {
     if try(app.access.enabled, var.default_access_enabled) && try(app.access.managed, true)
   }
 
+  # Apps with access.service_token: true are for machine clients (e.g. an iPhone
+  # widget): they get their own Access service token and a non_identity policy
+  # instead of the Google login policy.
+  service_token_apps = {
+    for key, app in local.protected_apps :
+    key => app
+    if try(app.access.service_token, false)
+  }
+
+  login_apps = {
+    for key, app in local.protected_apps :
+    key => app
+    if !try(app.access.service_token, false)
+  }
+
   app_domains = {
     for key, app in local.protected_apps :
     key => try(app.route.path, "/") == "/" ? app.route.host : "${app.route.host}${app.route.path}"
@@ -54,7 +69,7 @@ resource "cloudflare_zero_trust_access_identity_provider" "google" {
 }
 
 resource "cloudflare_zero_trust_access_application" "app" {
-  for_each = local.protected_apps
+  for_each = local.login_apps
 
   account_id = var.cloudflare_account_id
   name       = try(each.value.access.name, each.value.name)
@@ -82,4 +97,36 @@ resource "cloudflare_zero_trust_access_application" "app" {
       error_message = "No identity provider IDs configured. Set allowed_idp_ids or enable manage_google_identity_provider."
     }
   }
+}
+
+resource "cloudflare_zero_trust_access_service_token" "app" {
+  for_each = local.service_token_apps
+
+  account_id = var.cloudflare_account_id
+  name       = try(each.value.access.service_token_name, "${each.value.name}-client")
+  duration   = try(each.value.access.service_token_duration, "forever")
+}
+
+resource "cloudflare_zero_trust_access_application" "service_token" {
+  for_each = local.service_token_apps
+
+  account_id = var.cloudflare_account_id
+  name       = try(each.value.access.name, each.value.name)
+  domain     = local.app_domains[each.key]
+  type       = "self_hosted"
+
+  app_launcher_visible = false
+  session_duration     = try(each.value.access.session_duration, var.default_session_duration)
+
+  policies = [{
+    name       = try(each.value.access.policy_name, "${each.value.name} service token")
+    decision   = "non_identity"
+    precedence = 1
+
+    include = [{
+      service_token = {
+        token_id = cloudflare_zero_trust_access_service_token.app[each.key].id
+      }
+    }]
+  }]
 }

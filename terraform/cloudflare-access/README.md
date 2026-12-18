@@ -150,3 +150,18 @@ Terraform Cloud run whenever app YAML or Cloudflare Access Terraform changes on
 Before using automatic applies, configure persistent Terraform state in
 `versions.tf`, for example Terraform Cloud. Do not run automatic applies with
 throwaway local state.
+
+## Service Token Apps (machine clients)
+
+Set `access.service_token: true` in an app/platform YAML to protect it with a
+Terraform-managed Access service token (policy decision `non_identity`) instead
+of the Google login, e.g. for an iPhone widget. Optional:
+`access.service_token_name`, `access.service_token_duration` (default `forever`).
+The Cloudflare API token additionally needs `Access: Service Tokens -> Edit`.
+
+Read the credentials after apply:
+
+```bash
+terraform output -json service_token_access_applications   # aud, client_id
+terraform output -json service_token_client_secrets        # client_secret
+```

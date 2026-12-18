@@ -1,0 +1,12 @@
+name: pi-status
+
+route:
+  host: pi-status.darwin-labs.org
+  path: /
+
+access:
+  enabled: true
+  name: Pi Status API
+  policy_name: Pi Status iPhone widget service token
+  service_token: true
+  service_token_name: pi-status-iphone-widget
