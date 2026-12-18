@@ -1,0 +1,12 @@
+name: pi-status-public-bypass
+route:
+  host: pi-status.darwin-labs.org
+  path: /status/public
+access:
+  enabled: true
+  name: Pi Status public widget bypass
+  policy_name: Pi Status /status/public widget bypass
+  policy_decision: bypass
+  precedence: 1
+  app_launcher_visible: false
+  session_duration: 24h
