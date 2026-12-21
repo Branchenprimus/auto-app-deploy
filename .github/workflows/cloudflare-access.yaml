@@ -47,6 +47,17 @@ jobs:
           fi
         working-directory: .
 
+      # Remote runs do not see TF_VAR_*, but they do get *.auto.tfvars files.
+      - name: Write allowed login address
+        env:
+          ACCESS_ALLOWED_EMAIL: ${{ secrets.ACCESS_ALLOWED_EMAIL }}
+        run: |
+          if [ -z "$ACCESS_ALLOWED_EMAIL" ]; then
+            echo "::error::Repository secret ACCESS_ALLOWED_EMAIL is not set"
+            exit 1
+          fi
+          jq -n '{access_allowed_email: env.ACCESS_ALLOWED_EMAIL}' > access.auto.tfvars.json
+
       - name: Terraform init
         run: terraform init
 

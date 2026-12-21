@@ -50,6 +50,7 @@ Set:
 
 ```text
 cloudflare_account_id
+access_allowed_email
 allowed_idp_ids or managed Google identity provider variables
 ```
 
@@ -90,6 +91,17 @@ Cloud runs:
 ```text
 TF_API_TOKEN=<Terraform Cloud token>
 ```
+
+Set the only address that may log in as a second repository secret. It is kept
+out of the repo because the repo is public. Without it the workflow stops
+before Terraform runs:
+
+```text
+ACCESS_ALLOWED_EMAIL=<email of the allowed Google account>
+```
+
+Policies with `policy_decision: bypass` stay public. Apps with `managed: false`
+are not covered, their policies live in the Cloudflare dashboard.
 
 Set the Cloudflare values as Terraform Cloud workspace variables for the
 `cloudflare-access` workspace:

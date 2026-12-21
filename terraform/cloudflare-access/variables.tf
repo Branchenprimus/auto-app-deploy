@@ -9,6 +9,17 @@ variable "allowed_idp_ids" {
   default     = []
 }
 
+variable "access_allowed_email" {
+  description = "The only email address allowed through Access logins. No default: a missing value must fail the run, not open the apps. Sensitive because this repo and its workflow logs are public."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.access_allowed_email))
+    error_message = "access_allowed_email must be one email address."
+  }
+}
+
 variable "default_access_enabled" {
   description = "Protect apps by default unless app YAML sets access.enabled to false."
   type        = bool
