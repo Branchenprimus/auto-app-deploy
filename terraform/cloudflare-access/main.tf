@@ -86,8 +86,11 @@ resource "cloudflare_zero_trust_access_application" "app" {
     decision   = try(each.value.access.policy_decision, "allow")
     precedence = try(each.value.access.precedence, 1)
 
+    # Google proves who someone is, not that they may come in: only the allowed address
+    # does. Bypass policies are public by design and cannot check an identity.
     include = [{
-      everyone = {}
+      everyone = try(each.value.access.policy_decision, "allow") == "bypass" ? {} : null
+      email    = try(each.value.access.policy_decision, "allow") == "bypass" ? null : { email = var.access_allowed_email }
     }]
   }]
 

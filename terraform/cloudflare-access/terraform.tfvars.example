@@ -1,5 +1,8 @@
 cloudflare_account_id = "replace-with-cloudflare-account-id"
 
+# The only address that may log in (GitHub Actions: secret ACCESS_ALLOWED_EMAIL).
+access_allowed_email = "you@example.com"
+
 # Option A: reuse an existing Cloudflare Zero Trust Google login method.
 allowed_idp_ids = [
   "replace-with-google-idp-id"
