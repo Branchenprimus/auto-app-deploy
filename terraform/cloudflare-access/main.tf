@@ -37,6 +37,20 @@ locals {
     if !try(app.access.service_token, false)
   }
 
+  # Apps with access.own_group: true have their own list of people, edited by hand in the
+  # Cloudflare dashboard (Access controls > Policies > Rule groups).
+  own_group_apps = {
+    for key, app in local.login_apps :
+    key => app
+    if try(app.access.own_group, false)
+  }
+
+  # Who a login policy lets in.
+  app_admission = {
+    for key, app in local.login_apps :
+    key => try(app.access.policy_decision, "allow") == "bypass" ? "everyone" : contains(keys(local.own_group_apps), key) ? "group" : "email"
+  }
+
   app_domains = {
     for key, app in local.protected_apps :
     key => try(app.route.path, "/") == "/" ? app.route.host : "${app.route.host}${app.route.path}"
@@ -68,6 +82,22 @@ resource "cloudflare_zero_trust_access_identity_provider" "google" {
   }
 }
 
+resource "cloudflare_zero_trust_access_group" "app" {
+  for_each = local.own_group_apps
+
+  account_id = var.cloudflare_account_id
+  name       = "${try(each.value.access.name, each.value.name)}: erlaubte Personen"
+
+  # Only the start: later changes are made in the dashboard and must survive every run.
+  include = [{
+    email = { email = var.access_allowed_email }
+  }]
+
+  lifecycle {
+    ignore_changes = [include, exclude, require]
+  }
+}
+
 resource "cloudflare_zero_trust_access_application" "app" {
   for_each = local.login_apps
 
@@ -89,8 +119,9 @@ resource "cloudflare_zero_trust_access_application" "app" {
     # Google proves who someone is, not that they may come in: only the allowed address
     # does. Bypass policies are public by design and cannot check an identity.
     include = [{
-      everyone = try(each.value.access.policy_decision, "allow") == "bypass" ? {} : null
-      email    = try(each.value.access.policy_decision, "allow") == "bypass" ? null : { email = var.access_allowed_email }
+      everyone = local.app_admission[each.key] == "everyone" ? {} : null
+      email    = local.app_admission[each.key] == "email" ? { email = var.access_allowed_email } : null
+      group    = local.app_admission[each.key] == "group" ? { id = cloudflare_zero_trust_access_group.app[each.key].id } : null
     }]
   }]
 

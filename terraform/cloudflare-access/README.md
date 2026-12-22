@@ -163,6 +163,13 @@ Before using automatic applies, configure persistent Terraform state in
 `versions.tf`, for example Terraform Cloud. Do not run automatic applies with
 throwaway local state.
 
+## Apps With Their Own List Of People
+
+Set `access.own_group: true` to give an app its own Access rule group instead of
+the single allowed address. Terraform creates the group with that address in it
+and never touches its rules again: add or remove people in the Cloudflare
+dashboard under Zero Trust -> Access controls -> Policies -> Rule groups.
+
 ## Service Token Apps (machine clients)
 
 Set `access.service_token: true` in an app/platform YAML to protect it with a

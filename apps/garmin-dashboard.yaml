@@ -15,10 +15,14 @@ homepage:
   description: Auswertung der Garmin-Trainingsdaten (nur mit Einladung)
   # Jan's personal invite link, substituted by Homepage from the Secret apps/homepage-links.
   href: "{{HOMEPAGE_VAR_GARMIN_INVITE_URL}}"
-# Public: no Cloudflare Access. The app itself only lets in people with a personal
-# invite link (see env/extraSecretMounts below), plus a Traefik rate limit per visitor.
+# Google login through Cloudflare Access. Who may enter is a list of its own, edited in the
+# Cloudflare dashboard (rule group "Garmin Dashboard: erlaubte Personen").
 access:
-  enabled: false
+  enabled: true
+  name: Garmin Dashboard
+  policy_name: Garmin Dashboard Google login
+  own_group: true
+  session_duration: 720h
 resources:
   requests:
     cpu: 25m
