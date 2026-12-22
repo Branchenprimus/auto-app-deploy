@@ -16,12 +16,11 @@ homepage:
   # Jan's personal invite link, substituted by Homepage from the Secret apps/homepage-links.
   href: "{{HOMEPAGE_VAR_GARMIN_INVITE_URL}}"
 # Google login through Cloudflare Access. Who may enter is a list of its own, edited in the
-# Cloudflare dashboard (rule group "Garmin Dashboard: erlaubte Personen").
+# Cloudflare dashboard (Access policy "Garmin Dashboard: erlaubte Personen").
 access:
   enabled: true
   name: Garmin Dashboard
-  policy_name: Garmin Dashboard Google login
-  own_group: true
+  own_policy: true
   session_duration: 720h
 resources:
   requests:
