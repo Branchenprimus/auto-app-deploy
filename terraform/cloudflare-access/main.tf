@@ -37,18 +37,12 @@ locals {
     if !try(app.access.service_token, false)
   }
 
-  # Apps with access.own_group: true have their own list of people, edited by hand in the
-  # Cloudflare dashboard (Access controls > Policies > Rule groups).
-  own_group_apps = {
+  # Apps with access.own_policy: true have their own list of people, edited by hand in the
+  # Cloudflare dashboard (Zero Trust > Access controls > Policies).
+  own_policy_apps = {
     for key, app in local.login_apps :
     key => app
-    if try(app.access.own_group, false)
-  }
-
-  # Who a login policy lets in.
-  app_admission = {
-    for key, app in local.login_apps :
-    key => try(app.access.policy_decision, "allow") == "bypass" ? "everyone" : contains(keys(local.own_group_apps), key) ? "group" : "email"
+    if try(app.access.own_policy, false)
   }
 
   app_domains = {
@@ -82,11 +76,15 @@ resource "cloudflare_zero_trust_access_identity_provider" "google" {
   }
 }
 
-resource "cloudflare_zero_trust_access_group" "app" {
-  for_each = local.own_group_apps
+# A reusable policy, not a rule group: the API token may edit policies but not groups.
+resource "cloudflare_zero_trust_access_policy" "own" {
+  for_each = local.own_policy_apps
 
   account_id = var.cloudflare_account_id
   name       = "${try(each.value.access.name, each.value.name)}: erlaubte Personen"
+  decision   = "allow"
+  # A reusable policy has its own duration, which wins over the application's.
+  session_duration = try(each.value.access.session_duration, var.default_session_duration)
 
   # Only the start: later changes are made in the dashboard and must survive every run.
   include = [{
@@ -111,7 +109,14 @@ resource "cloudflare_zero_trust_access_application" "app" {
   auto_redirect_to_identity = try(each.value.access.auto_redirect_to_identity, var.auto_redirect_to_identity)
   session_duration          = try(each.value.access.session_duration, var.default_session_duration)
 
-  policies = [{
+  policies = contains(keys(local.own_policy_apps), each.key) ? [{
+    id         = cloudflare_zero_trust_access_policy.own[each.key].id
+    name       = null
+    decision   = null
+    precedence = 1
+    include    = null
+    }] : [{
+    id         = null
     name       = try(each.value.access.policy_name, "${each.value.name} Google login")
     decision   = try(each.value.access.policy_decision, "allow")
     precedence = try(each.value.access.precedence, 1)
@@ -119,9 +124,8 @@ resource "cloudflare_zero_trust_access_application" "app" {
     # Google proves who someone is, not that they may come in: only the allowed address
     # does. Bypass policies are public by design and cannot check an identity.
     include = [{
-      everyone = local.app_admission[each.key] == "everyone" ? {} : null
-      email    = local.app_admission[each.key] == "email" ? { email = var.access_allowed_email } : null
-      group    = local.app_admission[each.key] == "group" ? { id = cloudflare_zero_trust_access_group.app[each.key].id } : null
+      everyone = try(each.value.access.policy_decision, "allow") == "bypass" ? {} : null
+      email    = try(each.value.access.policy_decision, "allow") == "bypass" ? null : { email = var.access_allowed_email }
     }]
   }]
 

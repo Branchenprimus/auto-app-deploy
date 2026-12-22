@@ -165,10 +165,10 @@ throwaway local state.
 
 ## Apps With Their Own List Of People
 
-Set `access.own_group: true` to give an app its own Access rule group instead of
-the single allowed address. Terraform creates the group with that address in it
-and never touches its rules again: add or remove people in the Cloudflare
-dashboard under Zero Trust -> Access controls -> Policies -> Rule groups.
+Set `access.own_policy: true` to give an app its own reusable Access policy
+instead of the single allowed address. Terraform creates the policy with that
+address in it and never touches its rules again: add or remove people in the
+Cloudflare dashboard under Zero Trust -> Access controls -> Policies.
 
 ## Service Token Apps (machine clients)
 
