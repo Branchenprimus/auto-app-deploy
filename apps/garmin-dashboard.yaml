@@ -3,7 +3,7 @@ image:
   repository: ghcr.io/branchenprimus/garmin-dashboard
   pullSecrets:
     - name: ghcr-pull
-  tag: v69.0.0
+  tag: v69.1.0
   pullPolicy: IfNotPresent
 container:
   port: 8000
@@ -15,13 +15,10 @@ homepage:
   description: Auswertung der Garmin-Trainingsdaten (nur mit Einladung)
   # Jan's personal invite link, substituted by Homepage from the Secret apps/homepage-links.
   href: "{{HOMEPAGE_VAR_GARMIN_INVITE_URL}}"
-# Google login through Cloudflare Access. Who may enter is a list of its own, edited in the
-# Cloudflare dashboard (Access policy "Garmin Dashboard: erlaubte Personen").
+# Public: no Cloudflare Access. The app itself only lets in people with a personal
+# invite link (see env/extraSecretMounts below), plus a Traefik rate limit per visitor.
 access:
-  enabled: true
-  name: Garmin Dashboard
-  own_policy: true
-  session_duration: 720h
+  enabled: false
 resources:
   requests:
     cpu: 25m
