@@ -170,6 +170,13 @@ instead of the single allowed address. Terraform creates the policy with that
 address in it and never touches its rules again: add or remove people in the
 Cloudflare dashboard under Zero Trust -> Access controls -> Policies.
 
+## Apps That Verify The Login Themselves
+
+An app with the environment variable `ACCESS_AUD` checks Cloudflare's token
+itself. If its Access application is recreated, the tag changes and every login
+fails. After each apply the workflow compares both values and fails with the
+right tag in the error message (`scripts/check_access_aud.py`).
+
 ## Service Token Apps (machine clients)
 
 Set `access.service_token: true` in an app/platform YAML to protect it with a
