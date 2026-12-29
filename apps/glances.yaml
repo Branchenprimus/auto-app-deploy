@@ -1,8 +1,9 @@
 name: glances
 image:
   repository: docker.io/nicolargo/glances
-  tag: latest-full
-  pullPolicy: Always
+  # Pinned: "latest" moved to 5.0.0 on a restart, which only listens on 127.0.0.1 by default.
+  tag: 5.0.0-full
+  pullPolicy: IfNotPresent
 container:
   port: 61208
 route:
@@ -25,7 +26,7 @@ resources:
     memory: 768Mi
 env:
   - name: GLANCES_OPT
-    value: "-w -C /glances/conf/glances.conf"
+    value: "-w -B 0.0.0.0 -C /glances/conf/glances.conf"
 extraSecretMounts:
   - name: glances-config
     secretName: glances-config
