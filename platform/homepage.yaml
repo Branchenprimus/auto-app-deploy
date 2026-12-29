@@ -126,11 +126,6 @@ data:
             siteMonitor: http://homepage.apps.svc.cluster.local/api/healthcheck
             description: Server start page, service index and live cluster overview
             icon: /icons/homepage.png
-        - Hermes Dashboard:
-            href: https://hermes.darwin-labs.org
-            siteMonitor: http://hermes-dashboard.apps.svc.cluster.local/
-            description: Hermes Agent web UI and management console
-            icon: /icons/hermes-dashboard.png
         - Jupyter Lab:
             href: https://jupyter.darwin-labs.org
             siteMonitor: http://jupyter-lab.apps.svc.cluster.local/lab
@@ -422,7 +417,7 @@ spec:
   template:
     metadata:
       annotations:
-        homepage.darwin-labs.org/config-checksum: 54bd461ee6be074c1e815dbf1dba3e61cff42bbb963841cb49037313cf6e84d5
+        homepage.darwin-labs.org/config-checksum: 94b96d774da2841681443b8ef02bd9da5db81837265f367a002b1be90db38867
       labels:
         app.kubernetes.io/name: homepage
     spec:
